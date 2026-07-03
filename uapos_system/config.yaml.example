@@ -1,0 +1,47 @@
+# UAPOS Configuration File
+# Copy this to config.yaml and fill in your actual keys
+
+discord:
+  token: "YOUR_DISCORD_BOT_TOKEN_HERE"
+  # Leave empty to listen to all channels in the server, or specify specific channel IDs
+  channel_ids: [] 
+  
+ai:
+  provider: "openrouter"
+  model: "hermes" # or specific model string like "nousresearch/nous-hermes-2-mistral-7b-dpo"
+  openrouter_api_key: "YOUR_OPENROUTER_API_KEY_HERE"
+  openrouter_site_url: "" # Optional
+  openrouter_app_name: "UAPOS"
+
+odoo:
+  # Selectors for Odoo Form Fields
+  # Strategy: Label Matching - The system will look for these labels and fill the adjacent input
+  selectors:
+    customer_name: 
+      label: "ลูกค้า"
+      fallback_selector: "input[name='name'], input[id='name']"
+    address:
+      label: "ที่อยู่"
+      fallback_selector: "textarea[name='street'], textarea[name='street2'], input[name='street']"
+    postcode:
+      label: "รหัสไปรษณีย์"
+      fallback_selector: "input[name='zip'], input[id='zip']"
+    phone:
+      label: "มือถือ"
+      fallback_selector: "input[name='phone'], input[name='mobile'], input[id='phone']"
+    cod_amount:
+      label: "COD"
+      fallback_selector: "input[name='credit_limit'], input[name='amount']" # Adjust based on actual field
+    sales_person:
+      label: "Telesale"
+      fallback_selector: "input[name='user_id']"
+    
+  # Hotkey configuration
+  hotkey: "f1" # Options: f1, f6, ctrl+shift+f1, etc.
+
+database:
+  path: "uapos_data.db"
+
+logging:
+  level: "INFO"
+  file: "uapos.log"
