@@ -1,15 +1,19 @@
-```
 # Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
+
+# Virtual Environments
 env/
 venv/
 .venv/
 .ENV
 .ENV.local
+.env
+.env.local
+*.env.*
 
 # Dependencies
 requirements.txt.bak
@@ -26,20 +30,18 @@ requirements.txt.bak
 ehthumbs.db
 Thumbs.db
 
-# Editor
+# Editor/IDE
 .vscode/
 .idea/
+*.swp
+*.swo
+*.tmp
 
-# Coverage
-.coverage
-coverage/
-htmlcov/
-
-# Distribution / packaging
-.Python
+# Build/dist
 build/
-develop-eggs/
 dist/
+target/
+develop-eggs/
 downloads/
 eggs/
 .eggs/
@@ -61,6 +63,10 @@ MANIFEST
 .hypothesis/
 cover/
 
-# Local configuration
+# Coverage
+.coverage
+coverage/
+htmlcov/
+
+# Local configuration (Security: Do not commit secrets)
 config.yaml
-```
